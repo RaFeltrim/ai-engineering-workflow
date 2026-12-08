@@ -1,0 +1,33 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "ai-engineering-workflow",
+  "displayName": "AI Engineering Workflow",
+  "version": "1.0.0",
+  "description": "End-to-end AI software production boilerplate for Antigravity 2.0 and Gemini 4: Plan/Execute, /swarm orchestration with verification gates, Anti-AI-Slop Audit v2, GitHub Projects v2 traceability, and CI hygiene.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Bootstrap a new project with Plan/Execute, hygiene checks, CI, and /swarm gates",
+    "Run the Anti-AI-Slop Audit v2 on this repository with exact file:line evidence",
+    "Configure a GitHub Project v2 Kanban Board, Milestones, and Swarm Board traceability"
+  ],
+  "author": {
+    "name": "Rafael Feltrim",
+    "url": "https://github.com/RaFeltrim"
+  },
+  "homepage": "https://github.com/RaFeltrim/ai-engineering-workflow#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RaFeltrim/ai-engineering-workflow"
+  },
+  "license": "MIT",
+  "keywords": [
+    "workflow",
+    "swarm",
+    "multi-agent",
+    "ddd",
+    "qa",
+    "audit",
+    "github-projects",
+    "boilerplate"
+  ]
+}

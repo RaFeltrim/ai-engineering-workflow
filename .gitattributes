@@ -1,0 +1,3 @@
+* text=auto eol=lf
+graphify-out/** linguist-generated=true
+*.puml linguist-detectable=true

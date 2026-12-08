@@ -1,0 +1,97 @@
+{
+  "labels": [
+    {"name": "infra-repo", "color": "5319E7", "description": "Repository setup, CI pipelines, and hygiene"},
+    {"name": "domain-core", "color": "0E8A16", "description": "Pure domain entities, value objects, and invariants"},
+    {"name": "adapters-io", "color": "1D76DB", "description": "Repositories, Unit of Work, APIs, and UI layers"},
+    {"name": "swarm-gate", "color": "FBCA04", "description": "Cross-verified QA / verifier gate checkpoint"},
+    {"name": "audit-v2", "color": "D93F0B", "description": "Anti-AI-Slop Audit v2 findings and hardening"}
+  ],
+  "milestones": [
+    {
+      "title": "M1 — Bootstrap & Day-0 CI",
+      "due_on": "2026-12-15T23:59:59Z",
+      "description": "Repository structure, lockfiles, hygiene checks, and initial CI pipeline.",
+      "close": true
+    },
+    {
+      "title": "M2 — Core Implementation & Swarm Gates",
+      "due_on": "2026-12-22T23:59:59Z",
+      "description": "Domain, Service Layer (UoW/Message Bus), Adapters, and Fake-based unit tests.",
+      "close": false
+    }
+  ],
+  "project": {
+    "title": "Project Traceability — AI Engineering Workflow",
+    "visibility": "PUBLIC",
+    "description": "End-to-end traceability linking commits, Swarm Boards, Verification Gates, and Releases.",
+    "readme": "# Project Traceability Board\n\nSynchronized via `scripts/setup_github_project.py` with Swarm Board `#seq` and Verification Gate references."
+  },
+  "custom_fields": [
+    {"name": "Module", "data_type": "SINGLE_SELECT", "options": ["Infra / CI", "Domain & Service", "Adapters & UI", "QA & Audit"]},
+    {"name": "Type", "data_type": "SINGLE_SELECT", "options": ["Bootstrap", "Feature Slice", "Swarm Gate", "Audit / Hardening"]},
+    {"name": "Deadline", "data_type": "DATE"},
+    {"name": "Completed On", "data_type": "DATE"},
+    {"name": "Commit Ref", "data_type": "TEXT"},
+    {"name": "Board / Gate Ref", "data_type": "TEXT"}
+  ],
+  "views": [
+    {
+      "name": "Table Overview",
+      "layout": "TABLE_LAYOUT",
+      "replace_default": true,
+      "visible_fields": ["Title", "Status", "Module", "Type", "Deadline", "Completed On", "Commit Ref", "Board / Gate Ref", "Milestone", "Labels"]
+    },
+    {
+      "name": "Board (Kanban)",
+      "layout": "BOARD_LAYOUT",
+      "visible_fields": ["Module", "Type", "Deadline", "Board / Gate Ref", "Milestone", "Labels"]
+    },
+    {
+      "name": "Swarm Gates",
+      "layout": "TABLE_LAYOUT",
+      "filter": "label:swarm-gate",
+      "visible_fields": ["Title", "Status", "Module", "Deadline", "Completed On", "Commit Ref", "Board / Gate Ref", "Labels"]
+    },
+    {
+      "name": "Roadmap",
+      "layout": "ROADMAP_LAYOUT"
+    }
+  ],
+  "issues": [
+    {
+      "title": "[Bootstrap] Repository Hygiene, Lockfiles & Day-0 CI",
+      "milestone": "M1 — Bootstrap & Day-0 CI",
+      "labels": ["infra-repo", "swarm-gate"],
+      "state": "CLOSED",
+      "status": "Done",
+      "fields": {
+        "Module": "Infra / CI",
+        "Type": "Bootstrap",
+        "Deadline": "2026-12-15",
+        "Completed On": "2026-12-08",
+        "Commit Ref": "initial",
+        "Board / Gate Ref": "Board #01-#04 · Gate 1 Approved"
+      },
+      "summary": "Initial repository scaffolding with committed lockfiles, AI metadata hygiene checks, and GitHub Actions CI.",
+      "traceability": "- **Gate 1 Approved:** Hygiene + Markdown link checks + CI verified green.",
+      "paths": ["README.md", ".github/workflows/ci.yml", "scripts/check_repo_hygiene.py"]
+    },
+    {
+      "title": "[Core] Domain Model, Service Layer & FakeRepository Unit Suite",
+      "milestone": "M2 — Core Implementation & Swarm Gates",
+      "labels": ["domain-core"],
+      "state": "OPEN",
+      "status": "Ready",
+      "fields": {
+        "Module": "Domain & Service",
+        "Type": "Feature Slice",
+        "Deadline": "2026-12-22",
+        "Commit Ref": "pending",
+        "Board / Gate Ref": "Pending Swarm Phase 2"
+      },
+      "summary": "Pure domain entities with zero ORM/HTTP imports, UoW aggregate tracking (`self.seen`), and Fake-backed unit tests.",
+      "traceability": "- **Pending Gate 2:** `domain.py` purity + `FakeUnitOfWork` unit tests.",
+      "paths": ["README.md"]
+    }
+  ]
+}

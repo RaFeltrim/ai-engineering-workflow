@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node (NEVER ignore package-lock.json, pnpm-lock.yaml, or yarn.lock)
+node_modules/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+.vscode/
+.idea/
+
+# Local AI tool caches & machine-specific metadata
+.gemini/
+.cursor/
+graphify-out/.graphify_python
+graphify-out/.graphify_root
+graphify-out/cost.json
+graphify-out/cache/

@@ -1,0 +1,40 @@
+name: Validate AI Engineering Workflow
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check repository hygiene (no local paths or AI caches)
+        run: python scripts/check_repo_hygiene.py
+
+      - name: Validate relative Markdown links
+        run: python scripts/check_links.py
+
+      - name: Run unit & structural tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Validate project board CLI in dry-run mode
+        run: |
+          python scripts/setup_github_project.py \
+            --config templates/project-board.example.json \
+            --owner example \
+            --repo example/demo \
+            --dry-run

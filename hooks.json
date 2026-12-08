@@ -1,0 +1,17 @@
+{
+  "hygiene-guard": {
+    "enabled": false,
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ./scripts/hook_hygiene_guard.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
