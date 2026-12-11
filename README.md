@@ -81,6 +81,7 @@ Click **Use this template** on GitHub, copy [`templates/project-gitignore.templa
 | **Portable Scripts** | [`check_repo_hygiene.py`](./scripts/check_repo_hygiene.py) · [`check_links.py`](./scripts/check_links.py) · [`setup_github_project.py`](./scripts/setup_github_project.py) | Cross-platform repository validators and idempotent GitHub Project v2 Kanban/Milestone setup. |
 | **Starter Templates** | [`templates/`](./templates/) | Day-0 kickoff prompt, declarative Project v2 JSON config, Python/Node CI templates, and safe `.gitignore`. |
 | **Dec 2026 Reference** | [`docs/ANTIGRAVITY_2_GEMINI_4_REFERENCE.md`](./docs/ANTIGRAVITY_2_GEMINI_4_REFERENCE.md) | Verified alignment notes for Antigravity `v2.39.0` / CLI `v1.5.16` / IDE `v2.10.0` and Gemini 4 models. |
+| **External Skills Catalog** | [`docs/EXTERNAL_SKILLS_CATALOG.md`](./docs/EXTERNAL_SKILLS_CATALOG.md) | Vetted map of 40 third-party ecosystem skills (Dec 2026), relevance tiers, and adoption rules — import from source, verify license, vet before use. |
 
 ---
 
