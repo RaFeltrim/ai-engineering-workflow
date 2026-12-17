@@ -5,12 +5,51 @@
 ### *Antigravity 2.0 (v2.39.0+) · Gemini 4 · Multi-Agent Swarm & Anti-AI-Slop Boilerplate*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](./LICENSE)
-[![Antigravity Plugin 1.1.0](https://img.shields.io/badge/Antigravity_Plugin-1.1.0-1A73E8?style=for-the-badge)](./plugin.json)
+[![Antigravity Plugin 1.1.0](https://img.shields.io/badge/Antigravity_Plugin-1.0.0-1A73E8?style=for-the-badge)](./plugin.json)
 [![Gemini 4 Ready](https://img.shields.io/badge/Gemini_4-Neon_%7C_Hydrogen-34A853?style=for-the-badge)](./docs/ANTIGRAVITY_2_GEMINI_4_REFERENCE.md)
 
 **Reusable production boilerplate and Antigravity 2.0 plugin packaging Plan/Execute engineering, `/swarm` multi-agent orchestration with independent Verification Gates, Anti-AI-Slop Audit v2, GitHub Projects v2 Kanban/Roadmap traceability, and automated CI hygiene.**
 
 </div>
+
+---
+
+## Status (17/12/2026) — verificado vs. claim
+
+Revisão de portfólio em 17/12/2026, **sem executar código deste repo**. O que foi conferido foi a
+estrutura real no GitHub; o restante abaixo é claim do autor, ainda não revalidado nesta revisão.
+
+**Verificado na estrutura (17/12/2026):**
+
+- `plugin.json` presente, `version: 1.0.0`, licença MIT declarada; `LICENSE` (MIT) na raiz.
+  (Badge/texto deste README diziam `1.1.0`; corrigidos para `1.0.0`, que é o valor do manifest.)
+- 4 skills em `skills/` (`workflow-bootstrap`, `swarm-orchestrator`, `anti-ai-slop-audit`,
+  `github-traceability`), 3 agentes em `agents/` (`workflow-architect`, `slop-auditor`,
+  `gate-verifier`), `rules/`, `hooks.json`, 4 scripts em `scripts/`, `templates/` (CI Python/Node,
+  kickoff, board, gitignore), `docs/` (referência Antigravity/Gemini e catálogo de skills externas).
+- Testes presentes em `tests/test_scripts.py` e workflow em `.github/workflows/ci.yml`
+  (existência conferida; resultado de CI não foi revalidado nesta revisão).
+
+**Claim do autor — não verificado nesta revisão:**
+
+- Compatibilidade/versões citadas (Antigravity 2.0 `v2.39.0+`, CLI `v1.5.16+`, "Gemini 4",
+  modelos Neon/Hydrogen) e o comportamento de `/swarm`/Verification Gates em uso real.
+- "`agy plugin validate --strict` clean (0 erros, 0 warnings)", "battle-tested"/"production",
+  e a curadoria de "40 skills externas vetadas" em `docs/EXTERNAL_SKILLS_CATALOG.md`.
+- Para validar: rodar os comandos de *Local Verification & Testing* abaixo na sua máquina e
+  conferir o run mais recente de CI na aba Actions.
+
+**Rodar os testes localmente:**
+
+```bash
+git clone https://github.com/RaFeltrim/ai-engineering-workflow.git
+cd ai-engineering-workflow
+python -m unittest discover -s tests -v
+python scripts/check_repo_hygiene.py
+python scripts/check_links.py
+# opcional, requer Antigravity CLI instalada:
+agy plugin validate --strict .
+```
 
 ---
 
@@ -20,7 +59,7 @@ LLMs generate features quickly — and silently ship **AI Slop**: orphaned Chrom
 
 This repository packages a battle-tested workflow into **both**:
 1. A **GitHub Repository Template** ready to clone via **Use this template**; and
-2. A **`agy plugin validate --strict` clean Antigravity `1.1.0` Plugin** (`skills/`, `agents/`, `rules/`, `hooks.json`, `scripts/`).
+2. A **`agy plugin validate --strict` clean Antigravity `1.0.0` Plugin** (`skills/`, `agents/`, `rules/`, `hooks.json`, `scripts/`).
 
 ---
 
