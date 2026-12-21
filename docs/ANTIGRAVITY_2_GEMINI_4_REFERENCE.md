@@ -20,7 +20,8 @@ This repository and plugin bundle are aligned with the official Antigravity plat
 | Model Tier | Best Fit in Workflow | Notes (Dec 2026) |
 | :--- | :--- | :--- |
 | **Gemini 4 Neon** | Planning (`/plan`), Architecture Blueprints, Anti-AI-Slop Audit v2, `verifier` Gates | High-depth reasoning and complex coding accuracy without top-tier frontier latency penalties. |
-| **Gemini 4 Hydrogen** | Parallel `/swarm` implementation workers (`domain-dev`, `adapters-dev`, `frontend-dev`) | Adaptive thinking with high execution speed for multi-agent worktrees and background tasks. |
+| **Gemini Helium** | Preferred executor for parallel `/swarm` workers where available | Google claims up to 30% less quota per task and 40% lower cancellation vs Hydrogen (vendor figures, Dec 2026 — measure with `/usage`). |
+| **Gemini 4 Hydrogen** | Fallback executor for `/swarm` workers | Adaptive thinking with high execution speed for multi-agent worktrees and background tasks. |
 | **Gemini 4 Carbon** | Standard execution turns, documentation, routine maintenance | Baseline Gemini 4 tier (`gemini-4-argon` deprecated mid-December 2026, routing into Carbon/Neon standards). |
 | **Orchestrator Mode** | End-to-end automated Plan → Execute turns | Automatically splits deep planning model turns from faster execution model turns. |
 | **Gemini 4 Live / Nano Banana 3** | Voice handoff (`Live`) & transparent/layered UI assets (`Nano Banana 3`) | Real-time native audio + layered SVG/PNG/8K asset workflows. |
@@ -45,3 +46,15 @@ This bundle passes `agy plugin validate --strict .` cleanly by adhering to:
 - Keeping template project configs cleanly under [`templates/`](../templates/) rather than leaving shadowing `AGENTS.md` files at the plugin root (the always-on rule sits at [`rules/AGENTS.md`](../rules/AGENTS.md)).
 - Using comma-separated string `globs` in [`rules/ddd-python-guardrails.md`](../rules/ddd-python-guardrails.md).
 - Wrapping [`hooks.json`](../hooks.json) event arrays in a named hook group using portable relative script paths (`./scripts/...`).
+
+---
+
+## 5. Update 21/12/2026 — Antigravity 2.42.0
+
+Verified against the official Antigravity docs (Get started / Remote Agents) and 9to5Google coverage of 20/12/2026:
+
+- **Remote Agents on all personal plans**, including Free, Plus and Pro trial (previously paid AI Pro/Ultra). Cloud projects attach GitHub repos, Drive files or uploads and keep running with the local machine off.
+- **Scheduled cloud Automations are still paid**: Google AI Pro/Ultra or an eligible team plan. Free/Plus do not include them.
+- **Default remote permission is Turbo** (runs commands without approval). This workflow requires **Request Review** before connecting any repository.
+- **Network secrets over environment variables**: network secrets are injected only on outbound requests to allowed hosts and are never exposed inside the environment.
+- **Custom UI themes (`/theme`)**: the agent scaffolds/previews/packages a theme plugin from a prompt. Cosmetic and quota-consuming — out of scope for this engineering workflow; if used, keep static backgrounds and high contrast for legibility.
