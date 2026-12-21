@@ -15,7 +15,7 @@ Follow this standard lifecycle whenever starting or scaling a repository with An
 | Phase / Role | Recommended Gemini 4 Tier | Why |
 | :--- | :--- | :--- |
 | Planning, ADRs, Domain Architecture, Audits | **Gemini 4 Neon** (or **Orchestrator**) | Deep multi-step reasoning, architectural synthesis, strict boundary checking. |
-| Implementation Swarm Workers (`domain-dev`, `adapters-dev`) | **Gemini 4 Hydrogen** | Fast adaptive thinking and high-throughput coding inside isolated workspaces. |
+| Implementation Swarm Workers (`domain-dev`, `adapters-dev`) | **Gemini Helium** (fallback: Gemini 4 Hydrogen) | Executor tier for parallel workers; Google claims up to 30% less quota than Hydrogen (vendor figure — measure with `/usage` before standardizing). |
 | General Execution & Quick Patches | **Gemini 4 Carbon** | Balanced baseline execution tier (`gemini-4-argon` deprecated mid-Dec 2026). |
 | Multimodal Assets / Voice Handoff | **Nano Banana 3** / **Gemini 4 Live** | Layered SVG/PNG asset work and live voice dictation. |
 
@@ -33,6 +33,7 @@ Follow this standard lifecycle whenever starting or scaling a repository with An
 
 ### Phase 2 — Parallel Build (`/swarm`)
 - Activate the `swarm-orchestrator` skill whenever multiple independent slices exist (e.g., `domain-dev`, `adapters-dev`, `frontend-dev`, `verifier`, `publisher`).
+- Remote Agents (2.42.0+) run on every personal plan including Free, but scheduled cloud Automations remain Pro/Ultra-only. Before any remote run: Request Review permissions (never the Turbo default), network secrets instead of env vars, and `.agents/environment.json` committed.
 - Keep `update_steps` synced live during multi-step execution turns.
 
 ### Phase 3 — Shift-Left QA & Gates
